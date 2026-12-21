@@ -2,6 +2,8 @@
 
 Insight is a desktop application for researching documents on your computer. You can import and read files without setting up a language model.
 
+> **Insight is pre-release software.** Features may change or break, and updates may not be backwards compatible. Keep independent copies of your original documents. For sensitive material, review [what stays on your computer](/local-data/) before importing anything.
+
 ## Choose a download
 
 Open the [latest Insight release on GitHub](https://github.com/resolveworks/insight/releases/latest) and expand **Assets**. Choose an installer for your computer, not the source code, signature files or update manifest.
@@ -9,8 +11,6 @@ Open the [latest Insight release on GitHub](https://github.com/resolveworks/insi
 - **macOS 15 or later, Apple silicon:** Open the `.dmg` and drag Insight into Applications.
 - **Windows, 64-bit x86:** Run the `.exe` setup program or use the `.msi` installer. You only need one.
 - **Linux, 64-bit x86:** Install the `.deb` or `.rpm` package for your distribution. Alternatively, download the `.AppImage`, give it permission to run as a program and open it.
-
-Insight is a research project, not a production-ready archive. Keep independent copies of your originals. For sensitive material, review [what stays on your computer](/local-data/) before importing anything.
 
 ## Open Insight
 

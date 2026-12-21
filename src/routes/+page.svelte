@@ -26,6 +26,7 @@
       alt="Insight’s answer about the Riverside Bridge contract beside the council minutes highlighting the €4.8 million award." />
   </a>
 </section>
+<article>{@html data.html}</article>
 <h2 class="mt-8 mb-5 text-2xl">Browse by topic</h2>
 <div class="grid gap-4 md:grid-cols-2">
   {#each topics as topic}
