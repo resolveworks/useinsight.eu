@@ -12,7 +12,7 @@
 <div class="mx-auto grid max-w-3xl gap-12 pt-8 lg:pt-12 xl:max-w-none xl:grid-cols-[minmax(0,1fr)_12rem] 2xl:gap-20">
   <div class="min-w-0">
     <div class="flex items-center gap-2 text-sm text-neutral-600"><a href="/">Docs</a><ChevronRight size={14}/>{data.section}</div>
-    <article>{@html data.html}</article>
+    <article class={{ 'has-pre-release-notice': data.slug === 'install' }}>{@html data.html}</article>
     <nav class="mt-12 flex justify-between gap-6 wrap-anywhere border-t pt-6 text-sm font-medium" aria-label="Adjacent guides">
       {#if data.previous}
         <a class="flex items-center gap-2" href="/{data.previous}/"><ArrowLeft size={16}/>{data.titles[data.previous]}</a>

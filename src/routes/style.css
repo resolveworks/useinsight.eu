@@ -49,6 +49,10 @@
   article a { @apply text-neutral-900 underline decoration-neutral-400 underline-offset-4 hover:decoration-neutral-900; }
   article code { @apply rounded bg-neutral-100 px-1 py-0.5 text-sm; }
   article blockquote { @apply my-6 rounded-r-lg border-l-2 border-neutral-400 bg-neutral-50 px-5 py-px; }
+  .has-pre-release-notice blockquote:first-of-type {
+    @apply border-amber-400 bg-amber-50 text-amber-900;
+    strong, a { @apply text-inherit decoration-current; }
+  }
   .screenshot { @apply my-6 block cursor-zoom-in; }
   .screenshot img { @apply w-full rounded-lg border hover:border-neutral-400; }
 }
