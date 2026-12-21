@@ -19,47 +19,47 @@
 </svelte:head>
 
 {#if group}
-  <div class="guide">
-    <article>
-      <div class="crumb"><a href="/">Docs</a><ChevronRight size={14}/>{group.name}</div>
-      {@html data.html}
-      <nav class="turn" aria-label="Adjacent guides">
+  <div class="mx-auto grid max-w-3xl gap-12 pt-8 lg:pt-12 xl:max-w-none xl:grid-cols-[minmax(0,1fr)_12rem] 2xl:gap-20">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2 text-sm text-neutral-600"><a href="/">Docs</a><ChevronRight size={14}/>{group.name}</div>
+      <article>{@html data.html}</article>
+      <nav class="mt-12 flex justify-between gap-6 wrap-anywhere border-t pt-6 text-sm font-medium" aria-label="Adjacent guides">
         {const previous = $derived(guides[index-1])}
         {const next = $derived(guides[index+1])}
-        <a href={previous?.href ?? '/'}><ArrowLeft size={17}/>{previous?.title ?? 'Overview'}</a>
-        {#if next}<a href={next.href}>{next.title}<ArrowRight size={17}/></a>{/if}
+        <a class="flex items-center gap-2" href={previous?.href ?? '/'}><ArrowLeft size={16}/>{previous?.title ?? 'Overview'}</a>
+        {#if next}<a class="flex items-center gap-2 text-right" href={next.href}>{next.title}<ArrowRight size={16}/></a>{/if}
       </nav>
-    </article>
-    <aside>
-      <nav aria-label="On this page">
-        <h2>On this page</h2>
+    </div>
+    <aside class="self-start text-sm text-neutral-600 xl:sticky xl:top-28">
+      <nav class="mb-5 hidden space-y-3 border-b pb-5 xl:block" aria-label="On this page">
+        <h2 class="tracking-normal text-neutral-800">On this page</h2>
         {#each data.outline as heading}
-          <a href="#{heading.id}">{heading.title}</a>
+          <a class="block" href="#{heading.id}">{heading.title}</a>
         {/each}
       </nav>
-      <a class="markdown" href="{href}index.md" target="_blank"><FileText size={16}/> View Markdown</a>
+      <a class="inline-flex items-center gap-2" href="{href}index.md" target="_blank"><FileText size={16}/> View Markdown</a>
     </aside>
   </div>
 {:else}
-  <section class="hero">
+  <section class="flex flex-col-reverse items-center justify-between gap-4 border-b py-8 text-center md:flex-row md:py-10 md:text-left">
     <div>
-      <h1>{data.title}</h1>
-      <p>{data.description}</p>
-      <div class="actions">
-        <a class="primary" href="/install/">Get started <ArrowRight size={17}/></a>
-        <a class="secondary" href="/first-investigation/"><BookOpen size={17}/>Your first investigation</a>
+      <h1 class="text-3xl text-balance xl:text-4xl">{data.title}</h1>
+      <p class="mt-4 mb-6 max-w-lg text-pretty text-neutral-600 sm:text-lg">{data.description}</p>
+      <div class="flex flex-wrap justify-center gap-2 md:justify-start">
+        <a class="button primary" href="/install/">Get started <ArrowRight size={16}/></a>
+        <a class="button" href="/first-investigation/"><BookOpen class="max-sm:hidden" size={16}/>Your first investigation</a>
       </div>
     </div>
-    <img src="/investigation.svg" alt="" width="380" height="280" />
+    <img class="w-52 md:w-[37%] md:max-w-sm" src="/investigation.svg" alt="" width="380" height="280" />
   </section>
-  <h2 class="browse">Browse by topic</h2>
-  <div class="topics">
+  <h2 class="mt-8 mb-5 text-2xl">Browse by topic</h2>
+  <div class="grid gap-4 md:grid-cols-2">
     {#each data.groups.slice(1) as topic, i}
       {const Icon = $derived(icons[i])}
-      <section>
-        <h3><span><Icon size={22} strokeWidth={1.85}/></span>{topic.name}</h3>
+      <section class="rounded-lg border bg-white p-5 xl:p-6">
+        <h3 class="mb-2 flex items-center gap-2 text-lg"><Icon size={18}/>{topic.name}</h3>
         {#each topic.links as link}
-          <a href={link.href}>{link.title}<ChevronRight size={16}/></a>
+          <a class="flex items-center justify-between gap-2 py-2 text-neutral-600" href={link.href}>{link.title}<ChevronRight class="text-neutral-400" size={16}/></a>
         {/each}
       </section>
     {/each}
