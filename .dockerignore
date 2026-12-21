@@ -1,0 +1,11 @@
+node_modules
+build
+.git
+.svelte-kit
+.env*
+.vscode
+.github
+scripts
+AGENTS.md
+Containerfile
+.dockerignore

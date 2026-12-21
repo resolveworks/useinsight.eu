@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="280" viewBox="0 0 380 280" fill="none">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".95" fill="#437669" opacity=".55"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0v4" stroke="#183e38" opacity=".55" stroke-width="1.3"/>
+    </pattern>
+    <linearGradient id="folder" x2=".5" y2="1">
+      <stop stop-color="#b5f1da"/><stop offset="1" stop-color="#73d1b3"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1">
+      <stop stop-color="#cdf4ec"/><stop offset="1" stop-color="#f9fffa"/>
+    </linearGradient>
+  </defs>
+  <path d="M48 174C18 109 88 69 143 56 194 43 252 8 299 55s63 126-8 165c-63 35-212 21-243-46Z" fill="#effaf6"/>
+  <path d="M21 160a46 46 0 1 1 92 0 46 46 0 1 1-92 0M243 88a47 47 0 1 1 94 0 47 47 0 1 1-94 0" fill="url(#dots)"/>
+  <path d="M52 224q137-25 279 1l14 11-230 20Z" fill="url(#shade)" opacity=".5"/>
+  <g stroke="#163c36" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1">
+    <!-- Folder back, dividers and loose documents -->
+    <path d="M76 220 54 92q-1-8 7-9l50-8q6-1 12 4l16 12 110-18q8-1 10 8l17 121-183 34q-14 3-17-16Z" fill="#2a9e85"/>
+    <path d="M74 210 58 110l196-31 13 111Z" fill="url(#shade)" stroke="none"/>
+    <g transform="rotate(-13 170 150)">
+      <rect x="99" y="54" width="120" height="151" rx="4" fill="#fff"/>
+      <path d="M111 71h77m-77 9h52m-52 10h52m-52 10h36" stroke-width="1.5"/>
+    </g>
+    <path d="m94 134-4-34q-1-5 5-6l45-5 14 12 97-11 12 101-164 18Z" fill="#fcd474"/>
+    <g transform="rotate(7 200 118)">
+      <path d="M139 183V35q0-5 5-5h96l25 24v133Z" fill="#fffefa"/>
+      <path d="M240 30v19q0 5 5 5h20Z" fill="#dbf3ee"/>
+      <path d="M158 53h38" stroke-width="5"/>
+      <path d="M158 66h68m-68 10h88m-88 10h72" stroke-width="1.6"/>
+      <path d="M156 94h62v9h-62z" fill="#ffda74" stroke="none"/>
+      <path d="M158 99h88m-88 11h49m-49 10h70" stroke-width="1.6"/>
+    </g>
+    <path d="m82 132 155-24 23 84-170 24Z" fill="#52b99c"/>
+    <!-- Folded front -->
+    <path d="M69 188q5 37 15 43 4 4 12 3l172-22q10-2 12-12l13-84q1-9-8-8l-75 9-17 16-93 12q-8 1-9 10l-7 58q-2 14-7 11Z" fill="#163c36" transform="translate(0 3)"/>
+    <path d="M77 224q6 0 7-13l7-59q1-9 9-10l93-12 17-16 75-9q9-1 8 8l-13 84q-2 10-12 12L96 232q-14 1-19-8Z" fill="url(#folder)"/>
+    <path d="m90 221 8-66q0-6 7-7l89-12" stroke="#e1fff4"/>
+    <path d="m96 231 168-32 19-64-6 62q0 9-10 10Z" fill="url(#shade)" stroke="none"/>
+    <path d="m110 167 49-6-2 19-49 6Z" fill="#f9fff9" stroke-width="1.6"/>
+    <path d="m116 176 24-3m5-.5 5-.8" stroke-width="1.6"/>
+    <!-- Lens -->
+    <ellipse cx="237" cy="166" rx="62" ry="61" fill="url(#shade)" stroke="none"/>
+    <path d="m266 192 21 22 13-13-22-21Z" fill="#345b51"/>
+    <path d="m283 214 40 40q8 6 16-2 8-9 1-16l-40-39q-4-4-8 0l-10 10q-3 3 1 7Z" fill="#173f39"/>
+    <path d="m284 211 40 39q6 6 14-2 6-7 1-13l-39-38q-4-4-8 0l-9 9q-3 3 1 5Z" fill="#ffcb58"/>
+    <path d="m301 205 35 34" stroke="#fff1b1" stroke-width="3"/>
+    <path d="m289 216 15-15m-11 18 14-14" stroke-width="1.6"/>
+    <circle cx="241" cy="156" r="58" fill="#143f39"/>
+    <circle cx="244" cy="152" r="57" fill="#fffdf5"/>
+    <circle cx="244" cy="152" r="48" fill="url(#glass)"/>
+    <path d="M202 158a45 45 0 0 1 48-49" stroke="#7dc3b0" stroke-width="3"/>
+    <path d="m211 144 25-26m-27 40 37-38" stroke="#fff" stroke-width="5"/>
+    <g transform="rotate(-7 246 155)">
+      <rect x="209" y="146" width="70" height="14" rx="1" fill="#ffda73" stroke="none"/>
+      <path d="M222 136h39m-47 17h60m-54 16h44" stroke-width="3.5"/>
+    </g>
+    <!-- Reading marks -->
+    <path d="M83 29v15m-16-6 8 10m-21 6 15 3M327 126l10-6m-10 20 17 2M42 217l9-10"/>
+    <path d="M300 24q1 14 12 15-11 1-12 15-1-14-12-15 11-1 12-15ZM43 87q1 10 9 11-8 0-9 11-1-11-9-11 8-1 9-11Z" fill="#ffce5f" stroke-width="1.7"/>
+    <path d="M184 241q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z" fill="#70ceb3" stroke-width="1.6"/>
+  </g>
+</svg>
