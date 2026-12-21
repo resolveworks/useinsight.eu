@@ -1,23 +1,25 @@
 # Research activity
 
-Activity between a question and its answer shows which operations the model requested. Use it to see where Insight looked and what it found.
+If an answer leaves out a document you expected to see, check the activity above the answer in Research. It shows where Insight looked and what it found.
 
 ## Inspect a search
 
-In **Research**, find the activity above an answer. Expand a **Searched** row with the arrow beside it. Check the query, the returned filenames and the match counts. Select a result to inspect the source beside the conversation.
+Find a **Searched** row and check the words Insight searched for. If there are results, use the arrow beside the row to see which files matched. Select a result to read the source beside the conversation.
 
 ![An expanded search for the contract award with a match in the city council minutes](/screenshots/research-activity.png)
 
-A filename lookup checks document names. A collection search ranks matches in indexed text and may relax the query, so a result need not contain every word. Other steps can show matches within one file, a passage the model read or a figure it requested.
+A result can match just some of the search terms. If the exact wording matters, check the passage itself. Other activity rows show when Insight looked only at filenames, searched within a single file or read a passage.
 
 ## Check for gaps
 
-A returned file count is not proof that every document was read. Look for coverage messages in the activity and at the top of **Research**. The activity records the search at the time of the answer. A later sync or import does not rerun it.
+The number of matches doesn’t tell you whether all your documents were searchable. Look for warnings in the activity and at the top of **Research**.
 
-- If files or names are still arriving, check [sync status](/sync/) and wait for indexing to finish.
-- If a file has **Partial search coverage**, only part of its text is indexed. The index covers up to 65,536 token positions per field. You can still [open the full extraction](/reader/).
-- If a scan is missing text, check **Text source** and [try OCR again](/ocr/).
+- If files or filenames are still arriving, check [sync status](/sync/) and wait until the files are searchable.
+- If a long document shows **Partial search coverage** in **Files**, a search can miss passages near the end. [Open the document](/reader/) to check the full text yourself.
+- If text is missing from a scan, check **Text source** in the reader and [try OCR again](/ocr/).
+
+Ask your question again once the missing material is searchable. Insight doesn’t update earlier answers when new files arrive.
 
 ## Try another query
 
-A search for “contractor” might miss minutes that name a firm only in a motion to “award the contract”. Ask for that phrase or name the file. Run a fresh question after resolving coverage warnings. An empty result alone does not establish that something never happened.
+If a search turns up nothing, try a different spelling, an abbreviation or a phrase from the document. If you know which file to check, include its name in your question.

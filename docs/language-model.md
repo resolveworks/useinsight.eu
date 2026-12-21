@@ -9,7 +9,7 @@ Decide whether to use a hosted service or a model server you run yourself. Befor
 ## Connect a provider
 
 1. On **Collections**, choose **Settings**. If **Research** shows **Choose a language model to start researching**, you can also select **Open Settings** there.
-2. Under **Language Model**, choose a **Provider**. For example, `openai/openai` uses the OpenAI API.
+2. Under **Language Model**, choose your **Provider**.
 3. Leave **Base URL** empty to use the provider’s default endpoint. For a custom endpoint or a provider without a default, enter the full base URL supplied by the operator.
 4. If the provider requires an **API Key**, enter it. Insight saves this credential in [local settings](/local-data/).
 5. Choose a **Model** that your account or server can use, then select **Save**.
@@ -18,7 +18,7 @@ Decide whether to use a hosted service or a model server you run yourself. Befor
 
 ## Test the connection
 
-Saving checks the configuration locally. It does not contact the service to test your credentials. The model list comes from a built-in catalogue, not your account. Try a question on [the fictional bridge minutes](/first-investigation/) before using private material.
+Saving checks the configuration locally. It does not contact the service to test your credentials. The model list comes from a built-in catalogue, not your account. To test the connection, [ask a question](/first-investigation/) in a collection that contains only material you can share with the provider.
 
 If a request fails, check the selected model, credentials and endpoint. For a local server, check that it is running and has the model available.
 

@@ -12,8 +12,6 @@ An invitation lets another person work with a copy of the entire collection. Bot
 
 ![Share collection dialog showing an example invitation and the Copy button](/screenshots/collection-share.png)
 
-The invitation shown here is a placeholder, not a working invitation.
-
 ## Join a collection
 
 1. Ask the person who shared the invitation to open Insight and stay online.

@@ -1,6 +1,6 @@
 # Extractions and OCR
 
-An extraction is a saved reading of a file. Optical character recognition (OCR) turns images of printed words into text that Insight can search.
+Insight saves the text and figures it reads from a document as an extraction. For scans, optical character recognition (OCR) turns images of printed words into searchable text.
 
 ## Set defaults for scans
 
@@ -25,7 +25,7 @@ These choices do not replace the device defaults. Each successful re-extraction 
 
 ## Compare versions
 
-Open the extraction menu again. **Main** marks the version used for search. The details beneath each date describe the OCR settings requested, not proof that the engine ran on every page. Check **Text source** in the [reader](/reader/) for the outcome.
+Open the extraction menu again. **Main** marks the version Insight searches. The settings beneath each date show which OCR options you chose. To see whether Insight used OCR and which pages it couldn’t read, check **Text source** at the end of the document in the [reader](/reader/).
 
 ![Saved extractions showing the current main version and the initial automatic extraction](/screenshots/file-extractions.png)
 

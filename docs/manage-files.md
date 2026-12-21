@@ -1,10 +1,10 @@
 # Finding and managing files
 
-Use Files to find a document by name. To find a phrase inside a document, ask about it in Research instead.
+Use Files to search filenames. To look for a phrase inside your documents, ask about it in Research.
 
 ## Search filenames
 
-Open the collection’s **Files** tab. Type part of a name in **Search files**. For example, `report` finds the bid evaluation, bridge inspection and public consultation reports. Clear the field to see all files again.
+Open your collection’s **Files** tab and type part of a filename in **Search files**. Clear the field to see all files again.
 
 ![Searching filenames for report returns three matching files](/screenshots/files-search.png)
 

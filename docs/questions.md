@@ -1,6 +1,6 @@
 # Asking questions
 
-Research can search the active files in one collection, read passages and answer follow-up questions in the same conversation.
+Ask questions about the files in one collection at a time. You can follow up in the same conversation without repeating the details of your first question.
 
 ## Start a conversation
 
@@ -14,13 +14,15 @@ If you see **Open Files**, [add documents](/import/) first. If you see **Open Se
 
 ## Ask for evidence
 
-Type a question in **Ask about your files**. Use **Shift+Enter** for a new line. Press **Enter** or choose the arrow button to send. Include a filename, date or distinctive phrase if you know it.
+Type your question in **Ask about your files**. Include a filename, date or distinctive phrase to narrow the search. Ask for citations so you can check specific claims.
 
-> In the minutes of 14 May, who won the Riverside Bridge contract? Give the amount and cite the decision.
+Press **Enter** or choose the arrow button to send. Use **Shift+Enter** for a new line.
 
-You can ask a follow-up such as **What was included in that price?** Open the [numbered citations](/citations/) to check the answer. If the search misses a file, inspect the [research activity](/activity/) and try the wording used in the original document.
+Open the [numbered citations](/citations/) to check the answer against your documents.
 
 ![The Riverside Bridge conversation with a question and a follow-up about the vote](/screenshots/research.png)
+
+If the search missed a document you expected to see, check the [research activity](/activity/) and try the wording used in that document.
 
 ## Return to a conversation
 

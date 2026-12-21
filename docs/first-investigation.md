@@ -1,47 +1,33 @@
 # Your first investigation
 
-Follow a council decision from the meeting minutes to a cited answer. You can try this with a short text file before you use your own documents.
-
-## Prepare a sample file
-
-Copy the following fictional minutes into a plain text editor. Save the file as `Riverside minutes.txt`. The screenshots show a larger example collection; you only need this one file.
-
-```text
-City Council minutes — 14 May 2025
-
-6. Riverside Bridge — award of contract
-
-The council awarded the construction contract to Willowbank Civil Works for €4.8 million.
-The price includes the temporary pedestrian crossing and the removal of the existing deck.
-The motion passed by eight votes to three, with one abstention.
-```
+Start with a question you’re trying to answer for a story and the documents most likely to contain the answer. You can start with a single file and add more as you report.
 
 ## Create a collection
 
-Open Insight. On **Collections**, choose **Create collection**, enter `Riverside Bridge` under **Collection name** and choose **Create collection** again. Insight opens the **Files** tab.
+A collection keeps the documents for one investigation together. On **Collections**, choose **Create collection**. Under **Collection name**, enter a name you’ll recognise, then choose **Create collection** again.
 
 ![Creating a collection named Riverside Bridge](/screenshots/collections-create.png)
 
-## Import the minutes
+## Add your documents
 
-Choose **Add files** and select `Riverside minutes.txt`. Wait for the import to finish. Open the file in the list and check that Insight shows the text you saved.
+Insight opens the **Files** tab. Choose **Add files** and select the documents you want to search, or **Add folders** to [import a whole folder](/import/). Once the import finishes, open a file to check that Insight has extracted the text you need.
 
-![Files tab with the minutes among eight documents from the Riverside Bridge investigation](/screenshots/files.png)
+![Files tab listing eight documents in the Riverside Bridge collection](/screenshots/files.png)
 
 ## Ask a question
 
-Choose **Research**. If Insight prompts you to choose a language model, select **Open Settings** and [configure a provider](/language-model/). The provider can receive your questions and relevant file content. Return to **Collections** and open **Riverside Bridge**.
+Choose **Research**. If Insight prompts you to choose a language model, select **Open Settings** and [configure a provider](/language-model/). Then return to **Collections** and reopen your collection.
 
-In **Ask about your files**, type this question and press **Enter**:
+Before sending a question about sensitive material, check [what the provider can receive](/model-privacy/), including the collection name and passages from your files.
 
-> Who won the Riverside Bridge contract, and how much was it worth? Cite the passage that supports your answer.
+Type your question in **Ask about your files**. Ask Insight to cite the passages that support its answer, then press **Enter**.
 
-![Two questions about the bridge and answers with numbered citations](/screenshots/research.png)
+![A question about the bridge contract and a follow-up about the vote, both with numbered citations](/screenshots/research.png)
 
-## Check the answer
+## Check the answer against the source
 
-Look for a numbered citation like **[1]**. Select it to open the source beside the conversation. The minutes name **Willowbank Civil Works** and give the price as **€4.8 million**. Check both details yourself. If the answer has no citation, ask for a supporting passage or open the file in **Files**.
+Select a numbered citation such as **[1]** to open the source beside the conversation. Read the surrounding text and check which claims it supports. If a claim has no citation, ask for a direct quote and its source, or open the document yourself in **Files**.
 
-![The contract award highlighted in the minutes next to the conversation](/screenshots/research-citation.png)
+![The contract award highlighted in the council minutes beside the conversation](/screenshots/research-citation.png)
 
-Ask a follow-up: **Was the vote unanimous?** The minutes record eight votes in favour, three against and one abstention. Compare that sentence with the answer before relying on it.
+You can [ask follow-up questions](/questions/) in the same conversation. [Check each answer against the original documents](/citations/) before quoting it.
