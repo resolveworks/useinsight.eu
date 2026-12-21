@@ -1,9 +1,8 @@
-import { article, directory, entries } from '#lib/server/docs.js';
+import { directory, guide } from '#lib/server/docs.js';
 
-export { entries };
 export const prerender = true;
 
-export function GET({ params }) {
-  const body = params.slug ? article(params.slug).markdown : directory();
+export function GET({ params, url }) {
+  const body = params.slug ? guide(params.slug).markdown : directory(url.origin);
   return new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 }

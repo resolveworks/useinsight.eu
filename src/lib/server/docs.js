@@ -1,34 +1,37 @@
 import { error } from '@sveltejs/kit';
 import { Marked, Renderer } from 'marked';
+import { sections } from '#lib/navigation.js';
 
 const files = import.meta.glob('/docs/*.md', { eager: true, query: '?raw', import: 'default' });
-const sections = {
-  'Getting started': ['install', 'first-investigation'],
-  Collections: ['collections', 'sharing', 'sync'],
-  Files: ['import', 'manage-files', 'reader', 'ocr'],
-  Research: ['language-model', 'questions', 'activity', 'citations'],
-  'Privacy and storage': ['local-data', 'model-privacy', 'collaborator-access']
-};
 
-export const entries = () => ['', ...Object.values(sections).flat()].map(slug => ({ slug }));
-
-export function article(slug = '') {
-  const markdown = files[`/docs/${slug || 'index'}.md`];
-  if (!markdown || slug === 'index') error(404, 'Guide not found');
+/** @param {string} slug */
+function article(slug) {
+  const markdown = files[`/docs/${slug}.md`];
   const [heading, description] = markdown.split('\n\n');
   return { title: heading.slice(2), description, markdown };
 }
 
-export const groups = Object.entries(sections).map(([name, slugs]) => ({
-  name,
-  links: slugs.map(slug => ({ title: article(slug).title, href: `/${slug}/` }))
-}));
+export const overview = article('index');
+const guides = sections.flatMap(({ name, slugs }) =>
+  slugs.map(slug => ({ slug, section: name, ...article(slug) }))
+);
+export const titles = Object.fromEntries(guides.map(({ slug, title }) => [slug, title]));
 
-export function directory(suffix = '') {
-  return article().markdown + groups.map(({ name, links }) =>
-    `\n## ${name}\n\n` + links.map(({ title, href }) =>
-      `- [${title}](https://useinsight.eu${href}${suffix})\n`).join('')
-  ).join('');
+/** @param {string} slug */
+export function guide(slug) {
+  const index = guides.findIndex(item => item.slug === slug);
+  if (index === -1) error(404, 'Guide not found');
+  return { ...guides[index], previous: guides[index - 1]?.slug, next: guides[index + 1]?.slug };
+}
+
+/** @param {string} origin */
+export function directory(origin, suffix = '') {
+  let markdown = overview.markdown;
+  for (const { name, slugs } of sections) {
+    markdown += `\n## ${name}\n\n`;
+    for (const slug of slugs) markdown += `- [${titles[slug]}](${origin}/${slug}/${suffix})\n`;
+  }
+  return markdown;
 }
 
 /** @param {string} markdown */

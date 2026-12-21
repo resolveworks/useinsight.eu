@@ -48,8 +48,6 @@
   article strong { @apply font-semibold text-neutral-800; }
   article a { @apply text-neutral-900 underline decoration-neutral-400 underline-offset-4 hover:decoration-neutral-900; }
   article code { @apply rounded bg-neutral-100 px-1 py-0.5 text-sm; }
-  article pre { @apply rounded-lg border bg-neutral-50 p-4 whitespace-pre-wrap; }
-  article pre code { @apply bg-transparent p-0; }
   article blockquote { @apply my-6 rounded-r-lg border-l-2 border-neutral-400 bg-neutral-50 px-5 py-px; }
   .screenshot { @apply my-6 block cursor-zoom-in; }
   .screenshot img { @apply w-full rounded-lg border hover:border-neutral-400; }

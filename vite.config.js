@@ -4,5 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [sveltekit({ adapter: adapter() }), tailwindcss()]
+  plugins: [
+    sveltekit({ adapter: adapter(), paths: { origin: 'https://useinsight.eu' } }),
+    tailwindcss()
+  ]
 });

@@ -1,3 +1,5 @@
-import { groups } from '#lib/server/docs.js';
+import { titles } from '#lib/server/docs.js';
 
-export const load = () => ({ groups });
+export const prerender = true;
+export const trailingSlash = 'always';
+export const load = () => ({ titles });
