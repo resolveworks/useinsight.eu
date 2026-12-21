@@ -12,7 +12,7 @@
 
 <a href="#content" class="fixed -top-16 left-2 z-40 bg-white p-3 focus:top-2">Skip to content</a>
 <header class="sticky top-0 z-30 h-16 border-b bg-white">
-  <div class="mx-auto flex h-full max-w-screen-2xl items-center gap-4 px-4 text-sm font-medium sm:gap-6 sm:px-8">
+  <div class="page-gutters mx-auto flex h-full max-w-screen-2xl items-center gap-4 text-sm font-medium sm:gap-6 lg:pl-6 xl:pl-7">
     <button class="cursor-pointer lg:hidden" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded={open} onclick={() => open = !open}>
       {#if open}<X />{:else}<Menu />{/if}
     </button>
@@ -42,7 +42,7 @@
       </section>
     {/each}
   </nav>
-  <main id="content" class="min-w-0 flex-1 px-5 sm:px-10 xl:px-14 2xl:px-20">
+  <main id="content" class="page-gutters min-w-0 flex-1">
     {@render children()}
     <footer class="mt-12 flex flex-wrap justify-between gap-3 border-t pt-6 pb-8 text-sm text-neutral-600">
       <span>Insight <a href="https://github.com/resolveworks/insight/releases/tag/v0.7.0">v0.7.0</a> · A research project by <a href="https://resolve.works/">Resolve.</a></span>

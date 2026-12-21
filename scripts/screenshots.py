@@ -122,7 +122,7 @@ def citation(text):
     }
 
 
-def conversation():
+def conversation(*, follow_up=True):
     def item(kind, text, **fields):
         transcript.append(
             {
@@ -171,12 +171,13 @@ def conversation():
         "**Willowbank Civil Works** won the contract for **€4.8 million**. [@1]",
         answer_citations=[["[@1]", {"citation": citation(AWARD), "text": AWARD}]],
     )
-    item("user_text", "Was the vote unanimous?")
-    item(
-        "assistant_text",
-        "No. Eight councillors voted in favour and three voted against. One abstained. [@2]",
-        answer_citations=[["[@2]", {"citation": citation(VOTE), "text": VOTE}]],
-    )
+    if follow_up:
+        item("user_text", "Was the vote unanimous?")
+        item(
+            "assistant_text",
+            "No. Eight councillors voted in favour and three voted against. One abstained. [@2]",
+            answer_citations=[["[@2]", {"citation": citation(VOTE), "text": VOTE}]],
+        )
     return {
         "id": "award",
         "collection_id": "bridge",
@@ -319,12 +320,12 @@ def capture(page, work):
     def button(name):
         return page.get_by_role("button", name=name, exact=True)
 
-    def shot(name, ready):
+    def shot(name, ready, **options):
         print(name, flush=True)
         ready.wait_for()
         page.mouse.move(0, 0)
         page.evaluate("document.fonts.ready.then(() => true)")
-        page.screenshot(path=work / f"{name}.png", animations="disabled")
+        page.screenshot(path=work / f"{name}.png", animations="disabled", **options)
         if errors:
             raise RuntimeError(errors)
 
@@ -421,6 +422,17 @@ def capture(page, work):
     page.keyboard.press("Escape")
     button("Remove collection").click()
     shot("collection-remove", page.get_by_role("dialog"))
+
+    # Keep the first answer and its evidence legible at homepage size.
+    page.set_viewport_size({"width": 840, "height": 600})
+    visit(RESEARCH, load_conversation=conversation(follow_up=False))
+    link.click()
+    shot(
+        "overview",
+        page.locator("mark").filter(has_text=AWARD),
+        clip={"x": 0, "y": 0, "width": 840, "height": 378},
+        style="* { scrollbar-width: none; }",
+    )
 
 
 def main():

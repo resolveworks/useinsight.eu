@@ -9,6 +9,7 @@
   const index = $derived(guides.findIndex(link => link.href === href));
   const group = $derived(data.groups.find(section => section.links.includes(guides[index])));
   const icons = [FolderOpen, FileText, MessageSquareText, ShieldCheck];
+  const screenshot = '/screenshots/overview.png';
 </script>
 
 <svelte:head>
@@ -41,8 +42,8 @@
     </aside>
   </div>
 {:else}
-  <section class="flex flex-col-reverse items-center justify-between gap-4 border-b py-8 text-center md:flex-row md:py-10 md:text-left">
-    <div>
+  <section class="flex flex-col items-center gap-6 border-b py-8 text-center md:flex-row md:text-left">
+    <div class="md:w-2/5 md:min-w-90 md:shrink-0 xl:min-w-96">
       <h1 class="text-3xl text-balance xl:text-4xl">{data.title}</h1>
       <p class="mt-4 mb-6 max-w-lg text-pretty text-neutral-600 sm:text-lg">{data.description}</p>
       <div class="flex flex-wrap justify-center gap-2 md:justify-start">
@@ -50,7 +51,11 @@
         <a class="button" href="/first-investigation/"><BookOpen class="max-sm:hidden" size={16}/>Your first investigation</a>
       </div>
     </div>
-    <img class="w-52 md:w-[37%] md:max-w-sm" src="/investigation.svg" alt="" width="380" height="280" />
+    <a class="min-w-0 cursor-zoom-in" href={screenshot} target="_blank" title="Open full-size screenshot">
+      <img class="w-full rounded-t-lg border mask-b-from-84%"
+        src={screenshot} width="1680" height="756"
+        alt="Insight’s answer about the Riverside Bridge contract beside the council minutes highlighting the €4.8 million award." />
+    </a>
   </section>
   <h2 class="mt-8 mb-5 text-2xl">Browse by topic</h2>
   <div class="grid gap-4 md:grid-cols-2">
