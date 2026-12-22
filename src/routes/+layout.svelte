@@ -27,7 +27,7 @@
       <span class="rounded-md bg-amber-50 px-2 py-1 text-xs whitespace-nowrap text-amber-900">Pre-release</span>
       <span class="border-l border-neutral-300 pl-3 text-base font-normal text-neutral-600 max-sm:hidden">Docs</span>
     </a>
-    <a class="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 max-[400px]:hidden" aria-label="Insight on GitHub" href="https://github.com/resolveworks/insight">
+    <a class="flex shrink-0 items-center gap-2 text-neutral-600 hover:text-neutral-900 max-sm:p-2 max-[400px]:hidden" aria-label="Insight on GitHub" href="https://github.com/resolveworks/insight">
       <img src="/github.svg" width="19" height="19" alt="" />
       <span class="hidden sm:inline">GitHub</span><ArrowUpRight class="-ml-1 hidden sm:block" size={14}/>
     </a>
@@ -48,7 +48,7 @@
       </section>
     {/each}
   </nav>
-  <main id="content" class="page-gutters min-w-0 flex-1">
+  <main id="content" class="page-gutters @container min-w-0 flex-1">
     {@render children()}
     <footer class="mt-12 flex flex-wrap justify-between gap-3 border-t pt-6 pb-8 text-sm text-neutral-600">
       <span>Insight <a href="https://github.com/resolveworks/insight/releases/tag/v0.8.0">v0.8.0</a> · A research project by <a href="https://resolve.works/">Resolve.</a></span>

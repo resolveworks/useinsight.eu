@@ -11,18 +11,18 @@
   <meta name="description" content={data.description} />
 </svelte:head>
 
-<section class="flex flex-col items-center gap-6 border-b py-8 text-center md:flex-row md:text-left">
-  <div class="md:w-2/5 md:min-w-90 md:shrink-0 xl:min-w-96">
+<section class="flex items-center gap-12 border-b py-8 2xl:gap-15 @4xl:py-12">
+  <div class="max-w-152 @4xl:w-2/5 @4xl:min-w-96 @4xl:shrink-0">
     <h1 class="text-3xl text-balance xl:text-4xl">{data.title}</h1>
-    <p class="mt-4 mb-6 max-w-lg text-pretty text-neutral-600 sm:text-lg">{data.description}</p>
-    <div class="flex flex-wrap justify-center gap-2 md:justify-start">
+    <p class="mt-4 mb-6 text-pretty text-neutral-600 sm:text-lg">{data.description}</p>
+    <div class="flex flex-wrap gap-2">
       <a class="button primary" href="/install/">Get started <ArrowRight size={16}/></a>
       <a class="button" href="/first-investigation/"><BookOpen class="max-sm:hidden" size={16}/>Your first investigation</a>
     </div>
   </div>
-  <a class="min-w-0 cursor-zoom-in" href={screenshot} target="_blank" title="Open full-size screenshot">
+  <a class="-mr-2 hidden min-w-0 cursor-zoom-in xl:-mr-4 2xl:-mr-[clamp(1.5rem,25vw-22.5rem,5.5rem)] @4xl:block" href={screenshot} target="_blank" title="Open full-size screenshot">
     <img class="w-full rounded-t-lg border mask-b-from-84%"
-      src={screenshot} width="1680" height="756"
+      src={screenshot} loading="lazy" width="1680" height="756"
       alt="Insight’s answer about the Riverside Bridge contract beside the council minutes highlighting the €4.8 million award." />
   </a>
 </section>

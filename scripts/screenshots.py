@@ -94,6 +94,14 @@ The procurement committee presented its evaluation of the three bids received fo
 
 Work will begin in September. The contractor must open the temporary crossing before closing the bridge to traffic. The transport committee will review the diversion plan at its next meeting."""
 
+OVERVIEW_DOCUMENT = f"""## 6. Riverside Bridge — award of contract
+
+The procurement committee reviewed three bids for the new bridge.
+
+{AWARD}
+
+{VOTE}"""
+
 
 def file(name):
     return {
@@ -109,20 +117,19 @@ def file(name):
     }
 
 
-def citation(text):
-    # The reader highlights UTF-8 byte ranges, not character offsets.
-    start = DOCUMENT.encode().index(text.encode())
-    return {
-        "collection_id": "bridge",
-        "file_id": "minutes",
-        "file_name": MINUTES,
-        "revision": "main",
-        "start_byte": start,
-        "end_byte": start + len(text.encode()),
-    }
+def conversation(document, *, overview):
+    def citation(text):
+        # The reader highlights UTF-8 byte ranges, not character offsets.
+        start = document.encode().index(text.encode())
+        return {
+            "collection_id": "bridge",
+            "file_id": "minutes",
+            "file_name": MINUTES,
+            "revision": "main",
+            "start_byte": start,
+            "end_byte": start + len(text.encode()),
+        }
 
-
-def conversation(*, follow_up=True):
     def item(kind, text, **fields):
         transcript.append(
             {
@@ -141,11 +148,16 @@ def conversation(*, follow_up=True):
 
     transcript = []
     item(
-        "user_text", "Who won the Riverside Bridge contract, and how much was it worth?"
+        "user_text",
+        "Who won the Riverside Bridge contract?"
+        if overview
+        else "Who won the Riverside Bridge contract, and how much was it worth?",
     )
     item(
         "tool_call",
-        '{"query":"awarded the construction contract"}',
+        '{"query":"construction contract"}'
+        if overview
+        else '{"query":"awarded the construction contract"}',
         name="search_collection",
     )
     hit = {
@@ -171,7 +183,7 @@ def conversation(*, follow_up=True):
         "**Willowbank Civil Works** won the contract for **€4.8 million**. [@1]",
         answer_citations=[["[@1]", {"citation": citation(AWARD), "text": AWARD}]],
     )
-    if follow_up:
+    if not overview:
         item("user_text", "Was the vote unanimous?")
         item(
             "assistant_text",
@@ -186,8 +198,9 @@ def conversation(*, follow_up=True):
     }
 
 
-def responses(names, importing):
-    chat = conversation()
+def responses(names, importing, overview):
+    document = OVERVIEW_DOCUMENT if overview else DOCUMENT
+    chat = conversation(document, overview=overview)
     progress = {
         "collection_id": "bridge",
         "revision": 1,
@@ -247,7 +260,7 @@ def responses(names, importing):
             "revision": "main",
             "current_revision": "main",
             "created_at": EXTRACTED,
-            "markdown": DOCUMENT,
+            "markdown": document,
             "figures": [],
             "diagnostics": {"method": "ocr"},
         },
@@ -333,9 +346,9 @@ def capture(page, work):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(5000)
 
-    def visit(path, names=NAMES, importing=None, **overrides):
+    def visit(path, names=NAMES, importing=None, overview=False, **overrides):
         nonlocal data, files
-        data = responses(names, importing) | overrides
+        data = responses(names, importing, overview) | overrides
         files = {
             False: [file(name) for name in names],
             True: [file(DRAFT)] if names else [],
@@ -450,7 +463,7 @@ def capture(page, work):
 
     # Keep the first answer and its evidence legible at homepage size.
     page.set_viewport_size({"width": 840, "height": 600})
-    visit(RESEARCH, load_conversation=conversation(follow_up=False))
+    visit(RESEARCH, overview=True)
     link.click()
     shot(
         "overview",
