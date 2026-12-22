@@ -14,7 +14,9 @@ This directory contains original file data and extractions under `iroh/`, the lo
 
 ## Protect credentials and copies
 
-The file `settings.json` stores device preferences, including the configured provider’s API key in plain JSON. Protect access to your computer and backups. Do not send your settings file or data directory with a support request.
+The file `settings.json` stores device preferences and any API key you save in plain JSON. If you sign in to ChatGPT or GitHub Copilot, Insight stores sign-in credentials separately in `credentials/`. To remove those credentials from this device, [sign out in Settings](/language-model/). Disabling the provider leaves you signed in.
+
+Protect access to your computer and backups. Do not send your settings file, credentials or data directory with a support request.
 
 **Open original** creates another copy in the application cache for your operating system to open. Moving a file to Trash or [removing a collection](/collections/) does not securely erase file contents from disk.
 

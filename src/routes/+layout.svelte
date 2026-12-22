@@ -51,7 +51,7 @@
   <main id="content" class="page-gutters min-w-0 flex-1">
     {@render children()}
     <footer class="mt-12 flex flex-wrap justify-between gap-3 border-t pt-6 pb-8 text-sm text-neutral-600">
-      <span>Insight <a href="https://github.com/resolveworks/insight/releases/tag/v0.7.0">v0.7.0</a> · A research project by <a href="https://resolve.works/">Resolve.</a></span>
+      <span>Insight <a href="https://github.com/resolveworks/insight/releases/tag/v0.8.0">v0.8.0</a> · A research project by <a href="https://resolve.works/">Resolve.</a></span>
       <a class="inline-flex items-center gap-1" href="/llms.txt" target="_blank">llms.txt <ArrowUpRight size={14}/></a>
     </footer>
   </main>

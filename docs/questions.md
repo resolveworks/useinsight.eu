@@ -8,7 +8,7 @@ Open the collection and select **Research**. Check the collection name at the to
 
 ![A new conversation in Riverside Bridge with the question field ready](/screenshots/research-new.png)
 
-If you see **Open Files**, [add documents](/import/) first. If you see **Open Settings**, [configure a language model](/language-model/).
+If you see **Open Files**, [add documents](/import/) first. If you see **Open Settings**, select it to [choose a language model](/language-model/) or sign back in to the provider named in the message.
 
 ![Research prompting for a language model before the first question](/screenshots/research-setup.png)
 

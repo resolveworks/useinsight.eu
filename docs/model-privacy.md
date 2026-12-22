@@ -1,6 +1,6 @@
 # What the model receives
 
-When you send a message in Research, Insight sends information to the language model endpoint configured in Settings. A hosted provider processes that information outside your computer.
+When you ask a question in Research, Insight sends information to the provider you chose in Settings. Hosted services process your request outside your computer, whether you use an API key or sign in with a ChatGPT or GitHub Copilot subscription.
 
 ## What a request can include
 
@@ -12,10 +12,12 @@ Insight does not upload the entire collection or search index to the model when 
 
 ## Before using sensitive material
 
-Check **Collections → Settings → Language Model**. Verify the provider and base URL, then check the operator’s retention and data-use terms. If your reporting requires keeping content on the device, use an approved local endpoint that does not forward requests, or work in **Files** without sending questions.
+Open **Collections → Settings → Language Model**. Check **Provider** and **Model**. If you use an API key or a local server, check **API endpoint** too. You may need to open **Advanced settings** to see it.
+
+Review the retention and data-use terms that apply to your subscription or API account. If your reporting requires keeping content on the device, use an approved local server that does not forward requests, or work in **Files** without sending questions.
 
 ## When switching providers
 
 Earlier messages and tool results can travel with a conversation. Start a **New conversation** before asking a different provider a question if you do not want to send the previous history. The new provider can still receive material from the current collection.
 
-Disabling a provider or deleting a conversation locally does not remove any information already sent. See [Language model setup](/language-model/) for the controls.
+Signing out, disabling a provider or deleting a conversation locally does not remove any information already sent. See [Language model setup](/language-model/) for the controls.

@@ -188,7 +188,6 @@ def conversation(*, follow_up=True):
 
 def responses(names, importing):
     chat = conversation()
-    provider = {"family": "openai/openai", "model": "gpt-4o"}
     progress = {
         "collection_id": "bridge",
         "revision": 1,
@@ -200,10 +199,36 @@ def responses(names, importing):
     }
     return {
         "check_for_update": None,
-        "get_current_provider": dict(**provider, api_key="example-only", base_url=None),
-        "get_provider_status": dict(**provider, error=None),
-        "list_providers": [provider["family"]],
-        "list_provider_models": [{"id": provider["model"], "name": "GPT-4o"}],
+        "get_provider_status": {
+            "vendor": "openai",
+            "model": "gpt-4o",
+            "protocol": None,
+            "base_url": None,
+            "has_api_key": True,
+            "error": None,
+        },
+        "list_providers": [
+            {
+                "vendor": "chatgpt",
+                "signed_in": False,
+                "protocols": [],
+                "models": [
+                    {"id": "gpt-6.2-sol", "name": "GPT-6.2 Sol", "protocol": "openai"}
+                ],
+            },
+            {
+                "vendor": "openai",
+                "signed_in": None,
+                "protocols": [
+                    {
+                        "id": "openai",
+                        "default_url": "https://api.openai.com/v1",
+                        "requires_key": True,
+                    }
+                ],
+                "models": [{"id": "gpt-4o", "name": "GPT-4o", "protocol": "openai"}],
+            },
+        ],
         "get_ocr_settings": {
             "preferences": OCR,
             "tesseract_languages": ["eng", "nld", "fra"],
@@ -384,17 +409,17 @@ def capture(page, work):
     visit(FILES + "/minutes?rev=initial")
     shot("file-previous-extraction", button("Make main"))
 
-    visit(
-        RESEARCH,
-        get_current_provider=None,
-        get_provider_status={"family": None, "model": None, "error": None},
-        list_conversations=[],
-    )
+    visit(RESEARCH, get_provider_status=None, list_conversations=[])
     shot("research-setup", page.get_by_role("link", name="Open Settings"))
+
+    visit("/settings", get_provider_status=None)
+    page.get_by_label("Provider", exact=True).select_option("chatgpt")
+    shot("settings-sign-in", button("Sign in with chatgpt"))
 
     visit("/settings")
     expect(page.get_by_label("Model", exact=True)).to_have_value("gpt-4o")
-    shot("settings", button("Disable"))
+    page.get_by_text("Advanced settings", exact=True).click()
+    shot("settings", page.get_by_label("API endpoint"))
     language = page.get_by_label("Add an OCR language")
     language.select_option("eng")
     language.select_option("nld")

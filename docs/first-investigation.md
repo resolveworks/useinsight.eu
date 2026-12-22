@@ -16,7 +16,7 @@ Insight opens the **Files** tab. Choose **Add files** and select the documents y
 
 ## Ask a question
 
-Choose **Research**. If Insight prompts you to choose a language model, select **Open Settings** and [configure a provider](/language-model/). Then return to **Collections** and reopen your collection.
+Choose **Research**. If Insight prompts you to choose a language model, select **Open Settings**. You can [set up a model](/language-model/) with a ChatGPT or GitHub Copilot subscription, an API key or a local model server. Once you’ve saved your choice, return to **Collections** and reopen your collection.
 
 Before sending a question about sensitive material, check [what the provider can receive](/model-privacy/), including the collection name and passages from your files.
 
